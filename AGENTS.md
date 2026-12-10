@@ -138,6 +138,10 @@ com.example.project
 
 不要同时创建 `mapper` 和 `repository` 两套目录，除非项目确实同时使用两种持久化技术，并且有明确的边界。也不要为了统一命名，把 JPA Repository 命名为 Mapper，或把 MyBatis Mapper 放进 Repository 目录。
 
+### 3.5 测试默认策略
+
+创建新的 Spring Boot 工程骨架时，默认不创建单元测试目录和测试类。仅当项目明确要求测试或业务逻辑复杂到需要测试保障时，再按需补充。不要为了「看起来完整」而生成空壳测试或占位测试类。
+
 ## 4. 分层职责
 
 ### Controller
