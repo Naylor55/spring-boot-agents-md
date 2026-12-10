@@ -146,6 +146,7 @@ com.example.project
 - 不编写复杂业务逻辑。
 - 不直接操作 Mapper / Repository。
 - 不在 Controller 中堆积事务和跨领域业务流程。
+- 返回值必须明确泛型参数，如 `Result<dto>` 或 `Result<List<dto>>`，不返回裸泛型 `Result`。
 - 请求参数使用明确的 param，不直接将数据库 Entity 暴露为接口入参。
 
 领域内目录如何平铺或嵌套，参见 3.1。
@@ -159,6 +160,7 @@ com.example.project
 - 协调 Mapper / Repository 及其他领域服务。
 - 不依赖 Web 请求对象来承载核心业务逻辑。
 - 业务逻辑应保持清晰，避免一个方法承担过多职责。
+- 返回值不包裹统一响应体（如 `Result<dto>`），应直接返回业务数据对象（如 `dto`、`List<dto>`、`Map<String, dto>`、`Page<dto>` 等）；`Result` 的组装是 Controller 的职责。
 
 ### Mapper / Repository
 
@@ -296,3 +298,5 @@ com.example.project
 5. Agent 自身默认习惯。
 
 不要为了机械遵守通用模板而破坏项目已有设计。
+
+> AI生成

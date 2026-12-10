@@ -230,8 +230,81 @@ public Result<Void> handle(BizException e) {
 
 ---
 
+## 8. Service 返回值包裹统一响应体
+
+❌
+
+```java
+@Service
+public class UserServiceImpl implements UserService {
+
+    public Result<UserVO> getUser(Long id) {
+        User user = userMapper.selectById(id);
+        UserVO vo = convert(user);
+        return Result.ok(vo);
+    }
+}
+```
+
+✅
+
+```java
+@Service
+public class UserServiceImpl implements UserService {
+
+    public UserVO getUser(Long id) {
+        User user = userMapper.selectById(id);
+        return convert(user);
+    }
+}
+```
+
+判定：Service 方法返回值不应是 `Result<dto>` 等统一响应包装体。`Result.ok()` 的组装属于 Controller 职责；Service 只返回业务数据对象（`dto`、`List<dto>`、`Map<String, dto>`、`Page<dto>` 等均可）。
+
+---
+
+## 9. Controller 返回裸泛型
+
+❌
+
+```java
+@RestController
+@RequiredArgsConstructor
+public class UserController {
+
+    private final UserService userService;
+
+    @GetMapping("/users")
+    public Result listUsers() {
+        return Result.ok(userService.listUsers());
+    }
+}
+```
+
+✅
+
+```java
+@RestController
+@RequiredArgsConstructor
+public class UserController {
+
+    private final UserService userService;
+
+    @GetMapping("/users")
+    public Result<List<UserVO>> listUsers() {
+        return Result.ok(userService.listUsers());
+    }
+}
+```
+
+判定：Controller 返回值必须明确泛型参数。裸 `Result`（未确定泛型）会导致调用方无法推断数据结构、序列化可能丢失类型信息，也无法在编译期做类型校验。
+
+---
+
 ## 附：这些反例怎么用
 
 1. **贴进 PR**：不要只说「不符合规范」，直接贴对应的 ❌/✅ 片段。
 2. **塞进项目 AGENTS.md**：如果项目里某一类问题反复出现，把对应段落追加到项目自己的 `AGENTS.md` 末尾，比反复口头说明有效。
 3. **交给工具**：反例里能自动判定的部分（import 顺序、`System.out`、空目录、`select *`），优先用 Checkstyle / PMD / ArchUnit / CI 规则拦截，不要指望 Agent 每次都记得。
+
+> AI生成

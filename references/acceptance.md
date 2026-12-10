@@ -20,6 +20,8 @@
 - [ ] Lombok：未在已有 `@Data` / `@Getter` 的类里手写 getter/setter；日志字段用项目统一的 Lombok 注解。
 - [ ] 依赖注入使用构造器方式（如 `@RequiredArgsConstructor` + `final`），无新增字段注入。
 - [ ] Controller 中没有 Mapper / Repository 调用、没有跨表组装和业务计算。
+- [ ] Controller 返回值泛型参数明确（如 `Result<dto>`、`Result<List<dto>>`），无裸泛型 `Result`。
+- [ ] Service 返回值不包裹统一响应体（如 `Result<dto>`），直接返回业务数据对象。
 - [ ] Service 承担事务边界；事务注解标在合适的公开方法上，未依赖自调用生效。
 - [ ] 未新增 Handler / Manager / Factory / Assembler 等转发层，或已说明其隔离目的。
 - [ ] 异常使用项目统一业务异常 + 错误码，未用 `RuntimeException` 兜底，未吞异常。
@@ -60,3 +62,5 @@
 - 规则互相矛盾：先确认哪条是项目级约定，删掉或改写另一条，不要两条并存。
 - 规则无法判定对错（如「代码要优雅」）：改写成可检查的形式（结构、命名、边界、行数），或者删掉。
 - 规则长期没人违反也没人参考：删掉。规范的价值在于被执行，不在于全面。
+
+> AI生成
